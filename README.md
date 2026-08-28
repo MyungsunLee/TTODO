@@ -1,0 +1,9 @@
+# TTODO PROJECT
+- 26년 하반기 토이프로젝트
+- TODO LIST 관리 뚜두(TTODO)
+
+## SKILL BOOK
+- DATABASE : mariaDB 
+- BACKEND : JAVA SpringBoot 
+- FRONTEND : REACT 
+- LOGIN SESSION : JWT

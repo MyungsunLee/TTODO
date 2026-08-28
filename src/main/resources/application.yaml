@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: TTodo
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+  datasource:
+    driver-class-name: org.mariadb.jdbc.Driver
+    url: jdbc:mariadb://127.0.0.1:3306/test
+    username: root
+    password: 1234
+jwt:
+  secret: todolist-ttodo-toy-project-jwt-secret-value
