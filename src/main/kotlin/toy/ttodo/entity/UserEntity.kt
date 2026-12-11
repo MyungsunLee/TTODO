@@ -9,7 +9,7 @@ import toy.ttodo.common.BaseTimeEntity
 
 @Entity
 // @EntityListeners(AuditingEntityListener::class)
-@Table(name = "member")
+@Table(name = "users")
 class MemberEntity (
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
