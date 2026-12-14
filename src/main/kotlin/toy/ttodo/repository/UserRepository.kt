@@ -1,9 +1,9 @@
 package toy.ttodo.repository
 
 import org.springframework.data.jpa.repository.JpaRepository
-import toy.ttodo.entity.MemberEntity
-import java.util.*
+import toy.ttodo.entity.UserEntity
 
-interface MemberRepository : JpaRepository<MemberEntity, Long> {
-    fun findByNicknameAndDeletedAtIsNotNull(nickname: String): MutableList<MemberEntity>
+interface UserRepository : JpaRepository<UserEntity, Long> {
+    fun findByLoginId(loginId: String): UserEntity?
+    fun findByNickname(nickname: String): MutableList<UserEntity>
 }

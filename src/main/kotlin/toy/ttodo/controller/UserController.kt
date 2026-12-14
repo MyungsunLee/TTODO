@@ -1,21 +1,23 @@
 package toy.ttodo.controller
 
+import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
+import toy.ttodo.common.ResponseFactory
+import toy.ttodo.dto.ApiRequest
 import toy.ttodo.dto.ApiResponse
 import toy.ttodo.dto.retCode
-import toy.ttodo.dto.member.CreateRequest
+import toy.ttodo.dto.user.CreateRequest
+import toy.ttodo.service.UserService
 
 @RestController
-@RequestMapping(value = ["/memer"])
-class MemerController {
+@RequestMapping(value = ["/member"])
+class UserController(private val userService: UserService) {
 
     @PostMapping(value = ["/create"])
-    fun create(signupRequest: CreateRequest): ApiResponse<retCode> {
-        // 성공 실패 여부를 response 타입으로 만들어야 하나?
-
-        // return ApiResponse<retCode>(code = "", message = "", data = null);
-        return ApiResponse<retCode>(null, null,);
+    fun create(apiRequest: ApiRequest<CreateRequest>):ResponseEntity<ApiResponse<Long>> {
+        val createdUser = userService.create(apiRequest)
+        return ResponseFactory.created(createdUser.id!!)
     }
 }

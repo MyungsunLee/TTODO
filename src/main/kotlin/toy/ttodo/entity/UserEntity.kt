@@ -10,11 +10,11 @@ import toy.ttodo.common.BaseTimeEntity
 @Entity
 // @EntityListeners(AuditingEntityListener::class)
 @Table(name = "users")
-class MemberEntity (
+class UserEntity (
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     var id: Long? = null,
-    var loginId: String,
+    var loginId: String?,
     var nickName: String,
     var password: String
 ) : BaseTimeEntity()
