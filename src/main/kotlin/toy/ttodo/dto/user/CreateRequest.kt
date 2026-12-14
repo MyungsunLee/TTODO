@@ -1,7 +1,7 @@
-package toy.ttodo.dto.member
+package toy.ttodo.dto.user
 
-class CreateRequest {
-    val loginId: String? = null;
-    val nickname : String? = null;
-    val password : String? = null;
-}
+data class CreateRequest (
+    val loginId: String,
+    val nickName: String,
+    val password: String
+)
