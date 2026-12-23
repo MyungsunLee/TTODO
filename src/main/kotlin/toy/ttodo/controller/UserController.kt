@@ -2,6 +2,7 @@ package toy.ttodo.controller
 
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.PostMapping
+import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
 import toy.ttodo.common.ResponseFactory
@@ -16,7 +17,7 @@ import toy.ttodo.service.UserService
 class UserController(private val userService: UserService) {
 
     @PostMapping(value = ["/create"])
-    fun create(apiRequest: ApiRequest<CreateRequest>):ResponseEntity<ApiResponse<Long>> {
+    fun create(@RequestBody apiRequest: ApiRequest<CreateRequest>):ResponseEntity<ApiResponse<Long>> {
         val createdUser = userService.create(apiRequest)
         return ResponseFactory.created(createdUser.id!!)
     }

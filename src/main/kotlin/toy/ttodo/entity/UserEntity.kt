@@ -15,6 +15,6 @@ class UserEntity (
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     var id: Long? = null,
     var loginId: String?,
-    var nickName: String,
-    var password: String
+    var nickname: String,
+    var passwordHash: String
 ) : BaseTimeEntity()

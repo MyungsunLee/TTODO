@@ -1,5 +1,6 @@
 package toy.ttodo.service
 
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 import toy.ttodo.dto.ApiRequest
@@ -24,7 +25,12 @@ class UserService(val userRepository: UserRepository, val userMapper: UserMapper
         if(duplication != null) {
             throw ApiException(ExceptionEnum.DUPLICATED_EXCEPTION);
         }
+        // 비밀번호 hashing process
+        // var hashedPassword = BCryptPasswordEncoder().encode(apiRequest.data.password);
+        // val hashedPassword = passwordEncoder.encode(request.password)
+        // val user = userMapper.createMapper(apiRequest.data);
 
+        // return userRepository.save(userMapper.createMapper(apiRequest.data));
         return userRepository.save(userMapper.createMapper(apiRequest.data));
     }
 }
