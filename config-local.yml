@@ -1,7 +1,0 @@
-db:
-  maria:
-    ip: localhost
-    port: 3306
-    user:
-      id: root
-      password: 1234
