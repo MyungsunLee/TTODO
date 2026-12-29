@@ -22,6 +22,13 @@ object ResponseFactory {
         )
     }
 
+    // TODO
+    fun <T> updated(data: T, message: String = "Updated"): ResponseEntity<ApiResponse<T>> {
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).body(
+            ApiResponse(data)
+        )
+    }
+
     // 204 No Content (for deletions/updates with no return body)
     fun noContent(): ResponseEntity<Void> {
         return ResponseEntity.noContent().build()

@@ -11,6 +11,7 @@ import toy.ttodo.exception.ApiException
 import toy.ttodo.exception.ExceptionEnum
 import toy.ttodo.mapper.UserMapper
 import toy.ttodo.repository.UserRepository
+import java.util.Optional
 
 @Service
 @Transactional(readOnly = true)
@@ -25,12 +26,11 @@ class UserService(val userRepository: UserRepository, val userMapper: UserMapper
         if(duplication != null) {
             throw ApiException(ExceptionEnum.DUPLICATED_EXCEPTION);
         }
-        // 비밀번호 hashing process
-        // var hashedPassword = BCryptPasswordEncoder().encode(apiRequest.data.password);
-        // val hashedPassword = passwordEncoder.encode(request.password)
-        // val user = userMapper.createMapper(apiRequest.data);
-
-        // return userRepository.save(userMapper.createMapper(apiRequest.data));
         return userRepository.save(userMapper.createMapper(apiRequest.data));
+    }
+
+    @Transactional
+    fun read(id: Long): UserEntity {
+        return userRepository.findById(id).orElseThrow();
     }
 }
